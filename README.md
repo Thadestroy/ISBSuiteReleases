@@ -3,15 +3,15 @@
 A full-featured stream overlay suite for Twitch streamers. Spin wheels, run giveaways, fire alerts, manage viewer points, run chat games and community goals, and automate your entire stream from a single app.
 
 ![Windows](https://img.shields.io/badge/Windows-10%2B-blue?logo=windows)
-[![Latest Release](https://img.shields.io/github/v/release/Thadestroy/ISBSuiteReleases?label=Download)](https://github.com/Thadestroy/ISBSuiteReleases/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/Thadestroy/ISBSuiteReleases?label=Download)](https://isbsuite.com/download)
 
-> **ISB Suite is an ongoing project.** Feedback, bug reports, and feature ideas are fully welcomed. [Open an issue](https://github.com/Thadestroy/ISBSuiteReleases/issues) to report a bug or request a feature. To talk setups and share how you use ISB Suite, [join the Discord](https://discord.gg/w834PyCCgb). Step-by-step feature guides: [ISB Suite docs](https://thadestroy.github.io/ISBSuiteReleases/docs/).
+> **ISB Suite is an ongoing project.** Feedback, bug reports, and feature ideas are fully welcomed. [Open an issue](https://github.com/Thadestroy/ISBSuiteReleases/issues) to report a bug or request a feature. To talk setups and share how you use ISB Suite, [join the Discord](https://discord.gg/w834PyCCgb). Step-by-step feature guides: [ISB Suite docs](https://isbsuite.com/).
 
 ---
 
 ## Download & Install
 
-**[Download Latest Version](https://github.com/Thadestroy/ISBSuiteReleases/releases/latest)**
+**[Download Latest Version](https://isbsuite.com/download)**
 
 ### Installation Steps
 1. Download the installer (`ISBSuiteSetup_X.X.X.exe`)
@@ -68,7 +68,7 @@ ISB Suite is built around several major systems that all work together:
 | **Automations** | Connect any Twitch event to any action |
 | **Chat Bot** | Automated chat messages triggered by stream events or commands |
 | **Alerts** | On-screen overlays for follows, subs, raids, donations, and more |
-| **Overlay Layout** | Drag-and-drop layout editor for your capture window, including a Chat Box and a Twitch Clip region |
+| **Overlay Layout** | Drag-and-drop layout editor for your capture window, including a Chat Box, a Twitch Clip region, and an Image Flight |
 | **Viewer Points** | Custom channel currency with a shop and point drops |
 | **Community Goals** | Stream-wide progress bars fed by Twitch events or chat |
 | **Chat Games** | Mass-entry chat games with stakes, rolls, and configurable outcomes |
@@ -84,7 +84,7 @@ ISB Suite is built around several major systems that all work together:
 Overview list pages (Automations, Alerts, Chat Bot, Chat Games, Community Goals, Viewer Points) include instant name search and optional **custom groups**. Create named groups, assign items from the edit form or multi-select, and filter with chip buttons. Ungrouped items list first, then each named group.
 
 ### Stream Manager
-Live desk on the nav rail. Full guide: [Stream Manager](https://thadestroy.github.io/ISBSuiteReleases/docs/features/stream.html).
+Live desk on the nav rail. Full guide: [Stream Manager](https://isbsuite.com/features/stream).
 - Customizable columns (drag, hide, resize, Reset) and status cards (live, uptime, CCV, followers, subs, Twitch, Capture, overlay, ads)
 - Chat on the right: send as Streamer or Bot, emotes and GIFs, Bits and Gifted leaderboards (live refresh), Slow mode, and mod actions. Gifted is who currently gifted a still-active sub (not Twitch's all-time Top Gifters)
 - Chat paints Twitch-like event lines (gifts, resubs, raids, watch streaks, announcements). Official `/raid` and `/shoutout` show timed cards. Scroll up for a Latest button. Highlight text to copy
@@ -137,7 +137,7 @@ Each alert type is fully configurable:
 - Save and load reusable **style presets** (copy-on-apply)
 - **Motion:** enter/exit animations (Fade, slides, Scale, Bounce, and from a screen edge) and text enter (Fade, Slide up, Typewriter). Screen-edge options travel between that edge and the alert box. Enter (ms) and Exit (ms) are the travel time.
 - **Preset vs Manual** image/text positioning with offset sliders (% of the Alert Box)
-- Side-by-side Layout | Motion | Preview columns with inline **Test Alert** (motion, sound, and TTS). **Mute sound** on that preview skips the alert sound file; animation and TTS still play. Live alerts stay the same.
+- Side-by-side Layout | Motion | Preview columns with inline **Test Alert** (motion, sound, and TTS). **Mute sound** on that preview skips the alert sound file; animation and TTS still play. **In Capture Window** also plays that test on the Capture Window, including the parked window OBS captures. Viewers see and hear it. Sound and speech play once, on the Capture Window, when the queue is running, the window is open, and an Alert Box is visible. Otherwise the test stays in the preview. Live alerts stay the same.
 - Main Text and Subtext style editors sit side by side when the alert type supports subtext; they stack if the edit pane is narrow
 - Overflow content **soft-fits** (uniform scale-down) so image and text stay visible; preview matches the live overlay
 - Older alerts without a saved style keep the previous default look
@@ -164,6 +164,7 @@ On Automations, Chat Bot, Viewer Points shop items, Chat Games, and other places
 Design exactly what gets captured by your streaming software using the built-in layout editor:
 
 - Multiple named layouts (switch between them live or with hotkeys)
+- Landscape and Vertical headings split the list. Drag a row to reorder it within that group. The new order is saved.
 - Duplicate a layout, widgets included, when you want the same setup under a new name
 - Drag-and-drop widgets onto a 1920?1080 (or custom) stage canvas
 - Resize widgets with handles, set precise positions
@@ -185,6 +186,7 @@ Design exactly what gets captured by your streaming software using the built-in 
 | **Timer Widget** | Delay-queue countdown or Live Clock (Subathon); see [Timer Widget](#timer-widget) |
 | **Goals** | Live Community Goal progress bar; bind any goal and style the bar per placement |
 | **Twitch Clip** | Region where a Play Clip action shows a public Twitch clip. Blank until something plays |
+| **Image Flight** | Landing box an image flies into. Spawn, travel, and end images, optional sounds, and a flight area you see while the widget is selected |
 | **Character Playfield** | *(coming soon)* |
 
 ### Character Studio
@@ -271,7 +273,7 @@ Connect any stream event to any action. Automations live in the **Automations** 
 
 | Action | Details |
 |--------|---------|
-| Load & Spin Wheel | Pick any saved preset; optionally auto-spin |
+| Load & Spin Wheel | Pick any saved preset; optionally auto-spin, or drop each winner until the next stream |
 | Play Sound | Queue an audio file with 0 to 200% volume control |
 | Send Chat Message | Custom text with variable substitution (Twitch chat) |
 | Discord Webhook | Post to one or more named Discord webhooks (see [Discord Webhooks](#discord-webhooks-optional)) |
@@ -287,12 +289,14 @@ Connect any stream event to any action. Automations live in the **Automations** 
 | Enable / Disable | Search Overview items by type or name (Chat Bot, Automations, Alerts, shop, currencies, point drops, Community Goals, Saved Lists) and enable or disable that list immediately |
 | Create Clip | Create a Twitch clip of the current stream (must be live) |
 | Play Clip | Play a public Twitch clip in a Twitch Clip overlay widget, or stop the one showing. A link replays that clip; `{input}` or `{clipUrl}` fills in at fire time |
+| Play Image Flight | Start a saved Image Flight on every capture that is showing it. One sound plays. A trigger during the flight waits, up to five |
 | Set Title / Category | Change the stream title and/or category. Title fields use the same variables as Send Message |
 | Create Prediction | Start a Twitch Channel Points Prediction (title, 2-10 outcomes, 30-1800s). Queues on Stream Manager if one is already live. Hidden until you grant Predictions |
 | Create Poll | Start a Twitch poll (title, 2-5 choices, 15-1800s). Channel Points extra votes stay off unless you turn them on. If a poll is already live, that fire skips it. Hidden until you grant Polls |
 | Channel Points | Change cost, pause, or cooldown on ISB-managed rewards. Reset after (default 10 minutes) restores the first snapshot |
 | OBS Studio | Switch scenes, show or hide sources, mute, set volume, start or stop stream or record (OBS 28+ WebSocket). Hidden until you Connect. ISB Suite does not start OBS |
 | Streamlabs Desktop | Same scene / source / mute / stream operations on Streamlabs Remote Control (default port 59650). Volume is 0-100%. Hidden until you Connect. ISB Suite does not start Streamlabs |
+| Send Keybind | Tap one key combination on this PC. The focused app, or the app that owns that hotkey, receives it. Some games ignore simulated keys |
 | Spotify | Pause, resume, skip, shuffle, repeat, queue, play now, play a playlist, or Pause Then Resume At End on the connected Spotify app (hidden until you Connect) |
 
 **Cooldown & Limits:** Every automation can combine a time cooldown (None / Global / Per-User) with per-stream limits (max fires globally and/or per user; `0` = unlimited). Optional **burst**: if used N times within a window you set (for example 5 times in 30 seconds), a longer cooldown starts. The normal per-use duration is independent and can be off. Limits reset when a new stream session starts (same boundary as walk-ons). Separate optional chat replies for “on cooldown” vs “hit limit.” Channel Point redemptions: Twitch still accepts the redeem and charges points. ISB Suite only skips running the automation when blocked (reject/refund is not supported yet).
@@ -301,15 +305,15 @@ Connect any stream event to any action. Automations live in the **Automations** 
 
 **Bypass Sound Queue:** play a sound immediately (overlapping) instead of waiting in queue.
 
-**Randomized Action:** Enable on any automation (or shop item / chat game) to define multiple action sets. Each trigger randomly runs one set: uniform random, or **no repeat until all** so every set plays once before any repeats. Optional **Limit Action Sets by a counter**: matching conditions combine their set numbers, then one set is picked; Otherwise covers misses (including count 0 if you do not cover it). Useful for varied hype sounds, rotating chat responses, unpredictable wheel loads, or a loyalty jackpot from a single command. Full steps: [Randomized Action](https://thadestroy.github.io/ISBSuiteReleases/docs/features/actions/randomized-action.html).
+**Randomized Action:** Enable on any automation (or shop item / chat game) to define multiple action sets. Each trigger randomly runs one set: uniform random, or **no repeat until all** so every set plays once before any repeats. Optional **Limit Action Sets by a counter**: matching conditions combine their set numbers, then one set is picked; Otherwise covers misses (including count 0 if you do not cover it). Useful for varied hype sounds, rotating chat responses, unpredictable wheel loads, or a loyalty jackpot from a single command. Full steps: [Randomized Action](https://isbsuite.com/features/actions/randomized-action).
 
-**Import / Edit / Export lines:** On Randomized Action, **Import .txt** opens a file picker, then an **Import lines** dialog so you can still edit the text. Choose Append or Replace. Optional **Copy other actions from the selected set** copies that set's extras (sound, TTS, wheel) onto every imported line, then overwrites Send Message. **Edit lines** is a searchable list of the sets you already have (double-click a line to jump to that set's Actions; **Edit as text** for a plain list). **Export .txt** writes Send Message templates, one per line. The file is copied in; ISB Suite does not watch it on disk. Full steps: [Randomized Action](https://thadestroy.github.io/ISBSuiteReleases/docs/features/actions/randomized-action.html#import).
+**Import / Edit / Export lines:** On Randomized Action, **Import** opens a file picker (`.txt` or `.csv`), then an **Import lines** dialog so you can still edit the text. Choose Append or Replace. Leave **Each line starts with an Action Set name** off to use the whole line as the message and the name. Turn it on for `name | message`, or import a CSV whose first column is the name and whose second column is the message. Optional **Copy other actions from the selected set** copies that set's extras (sound, TTS, wheel) onto every imported line, then overwrites Send Message. **Edit lines** is a searchable list of the sets you already have (double-click a line to jump to that set's Actions; **Edit as text** for a plain list, which does not rename the set). **Export** writes a `.txt` of Send Message templates, one per line, or a `.csv` of `Name,Message`. The file is copied in; ISB Suite does not watch it on disk. Full steps: [Randomized Action](https://isbsuite.com/features/actions/randomized-action#import).
 
 **Timer:** Enable the Timer action to delay everything else on the rule until the countdown finishes. Link a Timer Widget preset to show the live countdown on your overlay while chat, alerts, and other deferred actions wait.
 
 **Live Timer:** For a subathon-style extendable clock, enable **Live Timer** (not the delay Timer). Pick a Timer Widget preset, set Starts at, and fill the per-trigger time table.
 
-**Run Chat Bot or Automation:** Enable this action and pick any item from Automations or the Chat Bot overview (channel commands, timed messages, built-ins like `!join` / `!spinwheel` / Watch Time / Follow Age, chat-game start or join, Viewer Points balance/give/gamble/admin/shop/drop claim, or a community goal check). The picker is searchable. Targets that need typed chat arguments (for example give/gamble) use leftover text from the parent fire when available; otherwise they behave like typing the command alone. Arg-only built-ins (`!addgoal`, `!removegoal`, `!endtimer`, `!addcommand`, `!editcommand`) are not listed. Rule targets must be enabled; Alerts stay on the separate **Run Alert** action.
+**Run Chat Bot or Automation:** Enable this action and pick any item from Automations or the Chat Bot overview (channel commands, timed messages, built-ins like `!join` / `!spinwheel` / Watch Time / Follow Age, chat-game start or join, Viewer Points balance/give/gamble/admin/shop/drop claim, or a community goal check). The picker is searchable. Targets that need typed chat arguments (for example give/gamble) use leftover text from the parent fire when available; otherwise they behave like typing the command alone. Arg-only built-ins (`!addgoal`, `!removegoal`, `!endtimer`, `!addcommand`, `!editcommand`, `!enablecommand`, `!disablecommand`) are not listed. Rule targets must be enabled; Alerts stay on the separate **Run Alert** action.
 
 **Automation Chains:** When a Chat Bot command or Automation uses **Run Chat Bot or Automation** to trigger another rule (which can itself trigger another), every hop keeps the **original chatter's data** — `{user}`, `{userId}`, badge flags, bits, subs, and the rest. Chains can run up to **20** hops; genuine loops (A -> B -> A) are stopped automatically with a warning in the log. When a wheel entry win triggers an automation, `{winner}` resolves to the winning entry's name.
 
@@ -321,6 +325,7 @@ Automated chat messages driven by the same rule engine as Automations, managed i
 - Post scheduled or event-driven messages with variable substitution
 - Share the same trigger and action building blocks as Automations
 - Mods can create or update a basic reply from chat with `!addcommand` / `!editcommand` (aliases `!addcom` / `!editcom`; default Moderators). Add fails if the name exists; edit changes response text only
+- Mods can turn a Chat Bot custom command on or off with `!enablecommand` / `!disablecommand` (aliases `!enablecom` / `!disablecom`; default Moderators). One name only. Cannot change built-ins, Automations, Chat Games, Alerts, or these commands
 - Overview enable/disable lights also cover Chat Game start/join, Viewer Points commands, and Community Goal check command cards (same as other Chat Bot rows)
 - **Export Commands** on Overview saves a CSV of every command card on the page (channel commands, timed messages, built-ins, Chat Games, Viewer Points, Community Goals, Saved Lists, Live Timer). Aliases are listed in Description. Saved Lists export both Read and Add. The file is not an import.
 
@@ -406,7 +411,8 @@ Run timed viewer-entry giveaways from automations or viewer point shop items:
 - Configurable open/already-joined/winner chat announcements
 - **Countdown warnings** (Advanced settings): editable reminder message plus custom remaining-time offsets (sec/min/hr); offsets at or beyond the giveaway length are skipped
 - Duplicate-entry protection with per-user cooldown on the "already joined" reply
-- Optional winner counter increment and winner TTS announcement
+- Optional counters. **(No counter)** pays nothing and saves nothing. **Winner reward** adds its amount only to the winner, including a Viewer Points counter. Under Advanced, **Join counter** and **Win counter** each add 1. A repeat join does not count again. A re-join after removal does. Who redeemed the giveaway is a Counter Action on the same rule. Numbers show on Stats, in CSV export, and in `{counter:Name}`
+- Optional winner TTS announcement
 
 ### Text-to-Speech
 Speak winner announcements and alert callouts aloud, no account or API key required:
@@ -440,13 +446,13 @@ Manage all connections from the **Integrations** page. **Twitch** is the integra
 - OBS 28+ with the built-in WebSocket server (Tools, WebSocket Server Settings)
 - Set host, port, password, and Auto Connect. Reconfigure applies new settings without keeping the old socket
 - After Connect, Automations and Chat Bot get an OBS Studio action. Disconnect stays disconnected on the next launch; the empty action card stays hidden until you Connect again
-- ISB Suite does not start OBS. Full steps: [OBS Studio](https://thadestroy.github.io/ISBSuiteReleases/docs/features/actions/obs.html)
+- ISB Suite does not start OBS. Full steps: [OBS Studio](https://isbsuite.com/features/actions/obs)
 
 ### Streamlabs Desktop *(optional)*
 - Streamlabs Remote Control websocket (default port 59650). On the same PC, host is `127.0.0.1`. Do not paste Streamlabs' IP Addresses list
 - Set host, port, API token, and Auto Connect. This card is separate from OBS Studio
 - After Connect, Automations and Chat Bot get a Streamlabs Desktop action (volume is 0-100%). ISB Suite does not start Streamlabs
-- Full steps: [Streamlabs Desktop](https://thadestroy.github.io/ISBSuiteReleases/docs/features/actions/streamlabs.html)
+- Full steps: [Streamlabs Desktop](https://isbsuite.com/features/actions/streamlabs)
 
 ### Spotify *(optional)*
 - Guided setup: your own Spotify Developer app and Client ID (no secret), then **Connect with Spotify**. Requires Spotify Premium
@@ -454,7 +460,7 @@ Manage all connections from the **Integrations** page. **Twitch** is the integra
 - Automations can pause, resume, skip, shuffle, repeat, queue a track, play now, play a playlist, or **Pause Then Resume At End** (pauses before Play Sound, then resumes when that rule's sound, TTS, alert overlay, or auto-spin wheel finishes)
 - Queue / Play now accept a song name, an open.spotify.com/track link, or a `spotify:track:` URI. Play playlist accepts one playlist link and starts it from the first item. Album links, and playlist links on Queue or Play now, are not supported
 - Built-in `!sr` / `!songrequest` and `!remove` / `!removesong` stay hidden until you Connect. Set command, permission, cooldown, confirm reply, and per-viewer queue caps (default 5) from Integrations, Spotify, Song Request
-- Full steps: [Spotify](https://thadestroy.github.io/ISBSuiteReleases/docs/features/integrations.html)
+- Full steps: [Spotify](https://isbsuite.com/features/integrations)
 
 ### Tiltify *(optional)*
 - Connect a Tiltify charity campaign via OAuth
@@ -486,6 +492,7 @@ ISB Suite is an ongoing project. If there's a platform or service you'd like int
 | `!join` | Join the current wheel (when a session is active) |
 | `!points` | Check your viewer points balance (or your custom command name) |
 | `!shop` / `!shop 2` | List shop buy commands and prices. `!shop 2` turns the page. The line does not name the currency. Twitch and YouTube pages differ |
+| `!command` / `!command 2` | List the chat commands that viewer can use. `!command 2` turns the page. `!cmd` and `!commands` do the same thing. Role and specifically allowed viewers are included. Off, locked, and wrong-chat commands are left out. Aliases are left out. Twitch and YouTube pages differ |
 | `!givepoints @user amount` | Give your own points to another viewer |
 | `!gamble amount` | Wager points on a configurable win-chance roll (`amount`, `amount%`, or `all`; decimals allowed and round to a whole stake) |
 | `!giveaway` | Enter an active giveaway |
@@ -511,6 +518,8 @@ ISB Suite is an ongoing project. If there's a platform or service you'd like int
 | `!so @user` / `!shoutout` | Shout out a channel (Nightbot style). Customize the template in Chat Bot. Built in; does not use a Free chat command slot |
 | `!addcommand {name} {response}` / `!addcom` | Create a simple Chat Bot reply command (default Mods). Fails if the name already exists. Built in; does not use a Free chat command slot |
 | `!editcommand {name} {response}` / `!editcom` | Update the response text of a Chat Bot custom command (default Mods). Cannot change built-ins or Automations |
+| `!enablecommand {name}` / `!enablecom` | Turn a Chat Bot custom command on (default Mods). One name only. Cannot change built-ins, Automations, Chat Games, or Alerts |
+| `!disablecommand {name}` / `!disablecom` | Turn a Chat Bot custom command off (default Mods). Same limits as `!enablecommand` |
 | `!vpgive @user amount` | Give points to a viewer (admin give command) |
 | `!customcommand` | Any custom command you've set up in Automations |
 
@@ -647,11 +656,11 @@ ISB Suite renders your overlay in its own window with a transparent background. 
 | **Points Shop Spin** | Create viewer points redeemable: viewers spend points to spin a wheel |
 | **Point Drop Event** | Configure a point drop: image appears on overlay, first chatters to type claim points |
 | **Live Alert on Follow** | Create alert rule: Follow shows a fade-in GIF and TTS "Thanks for the follow, {user}!" |
-| **Heist Chat Game** | Chat Games preset: viewers `!heist 50` to stake points; resolve doubles winners' stakes |
+| **Heist Chat Game** | Chat Games preset: viewers `!heist 50` to stake points; resolve pays winners their stake times the multiplier. Optional: share lost stakes with the people who came back, equally or by stake size |
 | **Duel Chat Game** | Chat Games preset: `!duel user amount`, opponent `!accept` / `!decline`; 50/50 stake transfer |
 | **Solo Gamble** | Chat Games preset: per-viewer win/lose roll with separate Win and Lose action phases |
 | **Random Hype Sound** | Automation with Randomized Action and 3 action sets, each playing a different sound |
-| **Rotating chat lines** | Randomized Action: **Import .txt** of hype lines (file picker, then Import lines dialog); **Edit lines** to attach a sound per line |
+| **Rotating chat lines** | Randomized Action: **Import** a .txt or CSV of hype lines (file picker, then Import lines dialog); **Edit lines** to attach a sound per line |
 | **Live leaderboard in chat** | Custom command or timer automation: `Top 5: {top5Counter:Wins}` on a per-user counter |
 | **Subathon Countdown** | Automation with the **Live Timer** action driving a Live Clock on a Timer Widget — not the delay-queue Timer. Optional Live Timer Ended trigger for natural zero |
 | **Custom Alert on tier up** | Custom Alert: Counter Tier Reached shows a GIF and TTS when a viewer hits Gold |
@@ -661,7 +670,7 @@ ISB Suite renders your overlay in its own window with a transparent background. 
 | **Goal progress check** | On a Community Goal, set Check Command to `!bitsgoal`. Viewers get `15/100` (customize with `{goalProgress}`, `{goalName}`, etc.) |
 | **Extension / Blerp bits goal** | Community Goal accumulation **Chat Message**: watch your bits bot login and pattern `used <amount> bits` (or Chat Message Match + Push Community Goal with **Use amount from trigger**) |
 | **Dice / Range Outcomes** | Chat Games → Percentile roll (or game type Dice / Range Outcomes): roll 1–100, overlapping bands all run; tokens `{roll}` / `{outcome}` |
-| **Styled alert box** | On any alert, open **Appearance**: pick fonts/colors, a motion pack, save a style preset, then **Test Alert** in the preview |
+| **Styled alert box** | On any alert, open **Appearance**: pick fonts/colors, a motion pack, save a style preset, then **Test Alert** in the preview. **In Capture Window** also plays that test on the Capture Window |
 
 ---
 
@@ -673,6 +682,7 @@ Access via the **Overlay Layout** tab in the main navigation.
 
 ### Layout Management
 - Create multiple named layouts (e.g. "Main Scene", "Wheel Scene", "Just Chatting")
+- Landscape and Vertical headings split the list. Drag a row to reorder it within that group. The other rows in the group shift to make room, and the new order is saved.
 - Duplicate copies the selected layout and its widgets into a new layout named "Name copy" (its own ids, no layout hotkey, its own image files). Free still caps how many layouts you can add.
 - Switch active layout from the list, or assign a global hotkey to each layout
 - All widgets in the active layout are rendered on the capture stage
@@ -697,9 +707,9 @@ A Timer Widget preset can show either:
 
 **Setup (Subathon):** Enable **Live Timer** on an automation and pick the Timer Widget preset (on the rule or via Overlay Layout **Link Rule…**). Choose Countdown or Count up on that preset. Place that Timer Widget on a layout — the clock shows while it is Running or Paused. A running clock keeps its direction until End.
 
-**Text styling:** with a Timer widget selected in Overlay Layout, edit font, weight, color, alignment, and drop shadow (same text style controls as Alerts). Text size still scales with the widget box height.
+**Appearance:** with a Timer widget selected in Overlay Layout, click **Edit appearance**. Counting, paused, and ended text each have their own look (paused and ended can keep the counting look). Optional labels sit under the time. A custom ended look keeps the widget on screen when the Live Clock ends and nothing is queued. With that look off, it hides, and the ended label is unavailable. **Show The Time** can leave only the label, only the clock, or both. **Clear** or `!cleartimer` dismisses that look. The panel stays transparent with no outline until you turn those on. Text size still follows the widget height. Every placement of that preset shares the look.
 
-**Chat (mods):** `!endtimer`, `!pausetimer`, `!resumetimer`, `!addtime`, `!removetime`, and `!settime` take the Timer Widget name (Live Clock commands also take a duration where noted, one amount or pieces that add, such as `3m 12s`). Customize names/permission/Response under Chat Bot → Live Timer Commands (`!endtimer` stays under Built-in Commands). For delay Timers, `!endtimer` skips deferred actions (does not run them early); queued delay items for that preset stay queued.
+**Chat (mods):** `!endtimer`, `!cleartimer`, `!pausetimer`, `!resumetimer`, `!addtime`, `!removetime`, and `!settime` take the Timer Widget name (Live Clock commands also take a duration where noted, one amount or pieces that add, such as `3m 12s`). Customize names/permission/Response under Chat Bot → Live Timer Commands (`!endtimer` stays under Built-in Commands). For delay Timers, `!endtimer` skips deferred actions (does not run them early); queued delay items for that preset stay queued.
 
 ---
 
@@ -755,6 +765,7 @@ Configure drops under the **Point Drops** sub-tab:
 - **Drop image/GIF:** shown in the Point Drop widget on your overlay
 - Optional claim sound with volume control
 - Spawn/claim/expired chat templates can use `{amount}` for Points Per Claim
+- **Spawn actions:** under Show Advanced. They run when the drop is chosen and before anyone can claim it. Play Image Flight waits until that flight's pictures finish, then the drop image, sound, claim command, and timer start. A flight that cannot play does not hold the drop. Stream Manager shows Spawning while those actions run.
 
 ---
 

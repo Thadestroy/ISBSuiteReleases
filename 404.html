@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ISB Suite moved</title>
+  </head>
+  <body>
+    <p>ISB Suite docs moved to <a id="next" href="https://isbsuite.com/">isbsuite.com</a>.</p>
+    <script>
+      (function () {
+        var path = location.pathname || "";
+        var marker = "/docs";
+        var at = path.indexOf(marker);
+        var rest = at >= 0 ? path.slice(at + marker.length) : "/";
+        rest = rest.replace(/\/index\.html$/i, "/").replace(/\.html$/i, "");
+        if (!rest) rest = "/";
+        if (rest.charAt(0) !== "/") rest = "/" + rest;
+        var next = "https://isbsuite.com" + rest + (location.search || "") + (location.hash || "");
+        var link = document.getElementById("next");
+        if (link) link.href = next;
+        location.replace(next);
+      })();
+    </script>
+  </body>
+</html>
