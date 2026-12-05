@@ -15,10 +15,7 @@ A full-featured stream overlay suite for Twitch streamers. Spin wheels, run give
 
 ### Installation Steps
 1. Download the installer (`ISBSuiteSetup_X.X.X.exe`)
-2. Run the installer. **Windows may show a security warning:**
-   - Click **"More info"**
-   - Then click **"Run anyway"**
-   - *(This appears because the app isn't signed with an expensive certificate yet)*
+2. Run the installer. Windows may show a protection screen because the app is not signed. The buttons differ by screen. Follow [Windows protection screens](https://isbsuite.com/download#windows).
 3. Follow the setup wizard
 
 ### Requirements
@@ -171,7 +168,7 @@ Design exactly what gets captured by your streaming software using the built-in 
 - Global hotkeys to switch layouts or toggle individual widget visibility
 - Preview all widgets live from inside the editor
 
-> **Important:** To see your Overlay Layout on stream, you must add a **Window Capture** of the ISB Suite window in your streaming software (OBS, Streamlabs, etc.). See [Capture Setup](#capture-setup-window-capture) below.
+> **Important:** To see your Overlay Layout on stream, add a **Window Capture** in OBS or Streamlabs. The steps, and Landscape capture and Vertical capture, are on [Capture windows](https://isbsuite.com/features/overlay-layout/index.html#capture).
 
 **Widget Types**
 
@@ -280,7 +277,7 @@ Connect any stream event to any action. Automations live in the **Automations** 
 | Counter Action | Change by (signed amount) or Set to (including 0 to reset); amount from a number, another counter (+/−), or a random min–max range rolled each fire |
 | Start Giveaway | Open a timed viewer-entry giveaway |
 | Show Alert | Display an on-screen alert box event |
-| Text-to-Speech | Speak an announcement (no credentials needed) |
+| Text-to-Speech | Speak an announcement with your Amazon Polly account or a Google Cloud service account |
 | Timer | Countdown before actions fire; optionally show the countdown on a [Timer Widget](#timer-widget) (delay queue — not Subathon) |
 | Live Timer | Drive a Live Clock on a Timer Widget. Countdown or count up. Starts at plus a per-trigger Add / Start / Ignore table. Applies immediately, even alongside a delay Timer |
 | Randomized Action | Pick one of several action sets at random (different sounds, messages, wheels, etc.) |
@@ -311,7 +308,7 @@ Connect any stream event to any action. Automations live in the **Automations** 
 
 **Timer:** Enable the Timer action to delay everything else on the rule until the countdown finishes. Link a Timer Widget preset to show the live countdown on your overlay while chat, alerts, and other deferred actions wait.
 
-**Live Timer:** For a subathon-style extendable clock, enable **Live Timer** (not the delay Timer). Pick a Timer Widget preset, set Starts at, and fill the per-trigger time table.
+**Live Timer:** For a subathon-style extendable clock, enable **Live Timer** (not the delay Timer). **Create new** picks a Timer Widget preset, Starts at, and the per-trigger time table. Each Add starts at 1. **Adjust an existing timer** sets a multiplier on the Add rows of a Live Timer you already set up (2 doubles that row). Leave a row blank to keep it. Save, and the next Add uses the new number. Time already on the clock stays as it is. Start and the chat clock commands are not scaled. **Reset after** on Adjust an existing timer puts those rows back when the time ends. Uncheck it to keep the new number.
 
 **Run Chat Bot or Automation:** Enable this action and pick any item from Automations or the Chat Bot overview (channel commands, timed messages, built-ins like `!join` / `!spinwheel` / Watch Time / Follow Age, chat-game start or join, Viewer Points balance/give/gamble/admin/shop/drop claim, or a community goal check). The picker is searchable. Targets that need typed chat arguments (for example give/gamble) use leftover text from the parent fire when available; otherwise they behave like typing the command alone. Arg-only built-ins (`!addgoal`, `!removegoal`, `!endtimer`, `!addcommand`, `!editcommand`, `!enablecommand`, `!disablecommand`) are not listed. Rule targets must be enabled; Alerts stay on the separate **Run Alert** action.
 
@@ -415,10 +412,11 @@ Run timed viewer-entry giveaways from automations or viewer point shop items:
 - Optional winner TTS announcement
 
 ### Text-to-Speech
-Speak winner announcements and alert callouts aloud, no account or API key required:
-- Works out of the box with no setup
-- Choose from a range of voices (e.g. Brian, Amy, Matthew)
+Speak winner announcements and alert callouts aloud with your own account:
+- Connect Amazon Polly (access key) or Google Cloud (project, billing, Cloud Text-to-Speech API, and a service-account JSON key) under Integrations
+- Searchable voice list, split into Amazon Polly and Google Cloud. A Google row is labeled Google Cloud, such as Google Cloud · Standard C (US English)
 - Configure voice and volume per automation, alert, or giveaway winner
+- A saved voice from the other account stays selected, except a blank voice or Brian, which uses a Google Standard voice when only Google is connected. A disconnected account skips its own voice until you connect it
 - Spoken text may contain `&`, `<`, and `>`
 
 ### Per-Entry Actions
@@ -476,8 +474,8 @@ Manage all connections from the **Integrations** page. **Twitch** is the integra
 - If you previously had a single Discord webhook, it is migrated as **"Default"** automatically; older "send to Discord" checkboxes on Send Chat Message are converted to the Discord Webhook action
 
 ### Text-to-Speech
-- Built-in, no account or API key required
-- Works automatically for any automation, alert, or giveaway winner TTS action
+- Amazon Polly or Google Cloud, under Integrations. Each company bills its own account
+- Works for any automation, alert, or giveaway winner TTS action once that account is connected
 
 ### Want another integration?
 ISB Suite is an ongoing project. If there's a platform or service you'd like integrated, [request it by opening an issue](https://github.com/Thadestroy/ISBSuiteReleases/issues). Feedback and ideas help shape what gets added next.
@@ -602,6 +600,7 @@ Create and customize wheels from the **Wheel Editor** tab.
 - **Remove Winners After Spin:** auto-removes the winner slice so it can't win twice
 - **Allow Duplicates:** permit the same name on the wheel more than once
 - **Equal slice sizes (visual only):** draw every slice the same size; the % column (real odds) stays as set. Use **Reset Chances** when you want equal weights
+- **Center circle:** draw a circle in the middle. Browse for an image or GIF, or pick one from the Media Library. The picture fits inside the circle. A GIF plays. Adjust sets zoom, position, and the circle color. With no color chosen, the circle is silver. Slice text stays outside the circle, and the circle spins with the wheel. This does not change who wins. Existing wheels stay unchanged until you turn it on
 - **Announce Winner in Chat:** send the winner message to Twitch chat automatically
 - **Custom Winner Message:** override the default `The winner is: {winner}!` template
 
@@ -622,22 +621,7 @@ Create and customize wheels from the **Wheel Editor** tab.
 
 ## Capture Setup (Window Capture)
 
-ISB Suite renders your overlay in its own window with a transparent background. To show it on stream, capture that window in your streaming software (OBS, Streamlabs, or any tool with a Window Capture source).
-
-1. Add a **Window Capture** source in your streaming software
-2. Select the "ISB Suite - Capture" window
-3. Capture Method "Windows 10"
-4. Window Match Priority "Window title must match"
-5. Use the **Overlay Layout Editor** inside the app to position widgets exactly where you want them on your stream
-
-**Tips:**
-- Overlay Layout visuals only appear on stream once a Window Capture of ISB Suite is added in your streaming software
-- Winner announcements render centered on the wheel
-- The spin pointer is always on the right side of the wheel
-- Use layout hotkeys to switch between multiple named layouts without touching your streaming software
-- Make sure the Window is capturing "ISBSuite.exe: ISB Suite - Capture"
-- Verify that the Capture Method is using "Windows 10"
-- After an ISB Suite update, Window Capture should rematch the Capture window without changing Window Match Priority
+ISB Suite draws the overlay in its own transparent windows. Nothing from a layout appears on stream until OBS or Streamlabs captures that window. The steps, Landscape capture, Vertical capture, and Show on monitor are on [Capture windows](https://isbsuite.com/features/overlay-layout/index.html#capture).
 
 ---
 
@@ -678,7 +662,7 @@ ISB Suite renders your overlay in its own window with a transparent background. 
 
 Access via the **Overlay Layout** tab in the main navigation.
 
-> Remember: nothing from the Overlay Layout appears on your broadcast until you add a **Window Capture** of the ISB Suite window in your streaming software.
+> Remember: nothing from the Overlay Layout appears on your broadcast until you add a **Window Capture**. See [Capture windows](https://isbsuite.com/features/overlay-layout/index.html#capture).
 
 ### Layout Management
 - Create multiple named layouts (e.g. "Main Scene", "Wheel Scene", "Just Chatting")
@@ -884,7 +868,7 @@ If the cursor works in windowed mode but not fullscreen, the cause is almost cer
 - Check the Sound Queue isn't paused
 
 ### Overlay / Widgets Not Showing on Stream
-- Make sure you've added a **Window Capture** of the ISB Suite window in your streaming software
+- Add a **Window Capture** of the capture window. See [Capture windows](https://isbsuite.com/features/overlay-layout/index.html#capture)
 - Confirm the correct widget is placed on the active layout in Overlay Layout
 - Check the widget's visibility is enabled and it isn't cropped out of your capture
 
